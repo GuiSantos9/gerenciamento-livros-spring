@@ -37,7 +37,7 @@ public class LivroService {
     public LivroModel atualizarLivro(Long id, LivroModel livroModel){
         LivroModel newLivroModel = livroRepository.findById(id).get();
         newLivroModel.setTitulo(livroModel.getTitulo());
-        return livroRepository.save(livroModel);
+        return livroRepository.save(newLivroModel);
     }
 
 }

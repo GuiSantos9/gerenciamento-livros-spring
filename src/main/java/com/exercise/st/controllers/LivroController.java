@@ -22,8 +22,8 @@ public class LivroController {
     public ResponseEntity<LivroModel> criarLivro(@RequestBody LivroModel livroModel){
         LivroModel request = livroService.criarLivro(livroModel);
         URI uri = ServletUriComponentsBuilder.fromCurrentRequestUri()
-                .path("/{id}").
-                buildAndExpand(request.getId()).toUri();
+                .path("/{id}")
+                .buildAndExpand(request.getId()).toUri();
         return ResponseEntity.created(uri).body(request);
     }
 
@@ -45,6 +45,12 @@ public class LivroController {
     public ResponseEntity<?> deletarLivro(@PathVariable Long id){
         livroService.deletarLivro(id);
         return ResponseEntity.noContent().build();
+    }
+
+    //PUT {id}
+    @PutMapping("/{id}")
+    public LivroModel atualizarLivro(@PathVariable Long id, @RequestBody LivroModel livroModel) {
+        return livroService.atualizarLivro(id, livroModel);
     }
 
 }
